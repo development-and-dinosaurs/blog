@@ -1,7 +1,6 @@
 ---
 title: "Controller Support (and the Steam Deck)"
 date: 2026-10-25
-draft: true
 description: "Getting Rex to walk around with a controller was the easy bit. Then I had to stop the controller and the mouse from fighting over my menus, and I broke clicking."
 image: images/posts/rex-summons-a-meteor/steam-deck-borders.png
 imageAltAttribute: "Four inventory slots shown before and after. Before, several of their border lines are missing. After, every line is there."

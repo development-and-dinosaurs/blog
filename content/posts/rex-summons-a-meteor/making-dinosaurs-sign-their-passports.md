@@ -1,7 +1,6 @@
 ---
 title: "Making Dinosaurs Sign Their Passports"
 date: 2026-11-16
-draft: true
 description: "I wanted all the dinosaurs to sign their passports, except they can't write, and I can't draw. Anyway, that's how I ended up standing them all in imaginary mud."
 image: images/posts/rex-summons-a-meteor/passport-footprints.png
 imageAltAttribute: "A Spinosaurus's passport held up beside the passenger it belongs to: a raptor in joke glasses with a rubber duck on his back."

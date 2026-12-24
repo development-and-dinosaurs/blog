@@ -1,7 +1,6 @@
 ---
 title: "I Taught a Robot to Play My Game"
 date: 2026-11-15
-draft: true
 description: "I've played the first five minutes of my own game about four hundred times now and I'm sick of it (I'm not really, please wishlist my game!), so I built a tiny robot to do it for me."
 image: images/posts/rex-summons-a-meteor/i-taught-a-robot-to-play-my-game.png
 imageAltAttribute: "Rex's little arms reaching towards a starfish, with a line at the top of the screen saying which step the robot is on."
