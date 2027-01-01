@@ -9,11 +9,11 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/mdx": "^5.0.3",
+    "@astrojs/mdx": "^8.2.1",
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource/inter": "^6.0.2",
     "@fontsource/josefin-sans": "^6.0.2",
-    "astro": "^6.1.7"
+    "astro": "^7.5.8"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
