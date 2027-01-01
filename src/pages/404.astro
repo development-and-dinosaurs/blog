@@ -1,0 +1,81 @@
+---
+import Base from "@/layouts/Base.astro";
+import { formatDate, getPostUrl, getPublishedPosts } from "@/lib/posts";
+
+const recentPosts = (await getPublishedPosts()).slice(0, 3);
+---
+
+<Base title="Page Not Found" description="This page went extinct." noindex={true}>
+  <section class="py-12 text-center sm:py-16">
+    <div class="mb-6 flex justify-center">
+      <img
+        src="/images/meteor.png"
+        alt="A flaming meteor"
+        width="128"
+        height="128"
+        class="h-32 w-32 object-contain"
+        loading="eager"
+      />
+    </div>
+
+    <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-[var(--color-accent)]">
+      Error 404
+    </p>
+    <h1 class="mb-3 text-3xl font-bold tracking-tight text-[var(--color-heading)] sm:text-4xl">
+      This page went extinct<span class="text-[var(--color-accent-bright)]">.</span>
+    </h1>
+    <p class="mx-auto mb-8 max-w-md text-base leading-relaxed text-[var(--color-text-muted)]">
+      The meteor must have got to this URL before you did — or it was moved when we dug up the
+      site.
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="/"
+        class="rounded-md bg-[var(--color-accent-bright)] px-4 py-2 text-sm font-medium text-[#181a1b] transition-opacity hover:opacity-90"
+      >
+        Go Home
+      </a>
+      <a
+        href="/posts/"
+        class="rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-heading)] transition-colors hover:border-[var(--color-accent)]"
+      >
+        Browse Posts
+      </a>
+      <a
+        href="/tags/"
+        class="rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-heading)] transition-colors hover:border-[var(--color-accent)]"
+      >
+        Browse Tags
+      </a>
+    </div>
+  </section>
+
+  {recentPosts.length > 0 && (
+    <section class="mx-auto mt-4 max-w-2xl border-t border-[var(--color-border)] pt-8">
+      <h2 class="mb-4 text-center text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+        Posts that survived the impact
+      </h2>
+      <ul class="divide-y divide-[var(--color-border)]">
+        {recentPosts.map((post) => (
+          <li class="py-3.5">
+            <a
+              href={getPostUrl(post)}
+              class="group flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+            >
+              <span class="font-medium text-[var(--color-heading)] transition-colors group-hover:text-[var(--color-accent)]">
+                {post.data.title}
+              </span>
+              <time
+                datetime={post.data.date.toISOString()}
+                class="shrink-0 text-xs text-[var(--color-text-muted)]"
+              >
+                {formatDate(post.data.date)}
+              </time>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>

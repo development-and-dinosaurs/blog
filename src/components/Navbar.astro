@@ -1,0 +1,120 @@
+---
+const links = [
+  { href: "/posts/", label: "Posts" },
+  { href: "/tags/", label: "Tags" },
+  { href: "/about/", label: "About" },
+];
+
+const pathname = Astro.url.pathname;
+const isLinkActive = (href: string) => pathname.startsWith(href);
+---
+
+<header class="border-b border-[var(--color-border)] py-6">
+  <nav class="flex items-center justify-between gap-4">
+    <a
+      href="/"
+      class="flex items-center gap-2.5 text-[var(--color-heading)] transition-colors hover:text-[var(--color-accent)]"
+    >
+      <img
+        src="/images/jedi-trex.png"
+        alt=""
+        width="28"
+        height="28"
+        class="h-7 w-7 rounded-full border border-[var(--color-border)] object-cover"
+        loading="eager"
+      />
+      <span class="text-sm font-semibold tracking-tight sm:text-base">
+        Development and Dinosaurs
+      </span>
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden items-center gap-6 sm:flex">
+      {links.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            class={`text-sm font-medium transition-colors ${
+              isLinkActive(href)
+                ? "text-[var(--color-accent)]"
+                : "text-[var(--color-text-muted)] hover:text-[var(--color-heading)]"
+            }`}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a
+          href="/index.xml"
+          aria-label="RSS Feed"
+          title="RSS Feed"
+          class="flex items-center text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-accent)]"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="6.18" cy="17.82" r="2.18" />
+            <path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z" />
+          </svg>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Mobile hamburger -->
+    <button
+      id="menu-btn"
+      class="flex flex-col gap-1.5 p-1 sm:hidden"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+    >
+      <span class="menu-bar block h-0.5 w-5 bg-[var(--color-heading)] transition-transform duration-200"></span>
+      <span class="menu-bar block h-0.5 w-5 bg-[var(--color-heading)] transition-opacity duration-200"></span>
+      <span class="menu-bar block h-0.5 w-5 bg-[var(--color-heading)] transition-transform duration-200"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden pt-4 sm:hidden">
+    <ul class="flex flex-col gap-3 border-t border-[var(--color-border)] pt-4">
+      {links.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            class={`block text-sm font-medium transition-colors ${
+              isLinkActive(href)
+                ? "text-[var(--color-accent)]"
+                : "text-[var(--color-text-muted)] hover:text-[var(--color-heading)]"
+            }`}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a
+          href="/index.xml"
+          class="block text-sm font-medium text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-accent)]"
+        >
+          RSS Feed
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const btn = document.getElementById("menu-btn");
+    const menu = document.getElementById("mobile-menu");
+    const bars = btn?.querySelectorAll<HTMLElement>(".menu-bar");
+
+    btn?.addEventListener("click", () => {
+      const open = menu?.classList.toggle("hidden") === false;
+      btn.setAttribute("aria-expanded", String(open));
+      if (bars && bars.length === 3) {
+        bars[0].style.transform = open ? "translateY(8px) rotate(45deg)" : "";
+        bars[1].style.opacity = open ? "0" : "";
+        bars[2].style.transform = open ? "translateY(-8px) rotate(-45deg)" : "";
+      }
+    });
+  });
+</script>

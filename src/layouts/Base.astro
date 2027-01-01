@@ -1,0 +1,96 @@
+---
+import Navbar from "@/components/Navbar.astro";
+import Footer from "@/components/Footer.astro";
+import { ClientRouter } from "astro:transitions";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@/styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  ogType?: "website" | "article";
+  publishedTime?: string;
+  canonical?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = "Like other development blogs… but with dinosaurs.",
+  image = "/favicon.png",
+  imageAlt,
+  ogType = "website",
+  publishedTime,
+  canonical,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const siteTitle = title
+  ? `${title} | Development and Dinosaurs`
+  : "Development and Dinosaurs";
+
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).toString();
+const ogImage = new URL(image, Astro.site).toString();
+const ogImageAlt = imageAlt ?? siteTitle;
+const rssUrl = new URL("/index.xml", Astro.site);
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ff9800" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title="Development and Dinosaurs" href={rssUrl} />
+    <meta property="og:title" content={siteTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Development and Dinosaurs" />
+    {ogType === "article" && publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@tyrannoseanus" />
+    <meta name="twitter:creator" content="@tyrannoseanus" />
+    <meta name="twitter:title" content={siteTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    {jsonLd && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+    <script
+      is:inline
+      defer
+      src="https://stats.otoole.me.uk/script.js"
+      data-website-id="c193aa06-5a89-47e0-975e-575e99cffdac"
+      data-domains="developmentanddinosaurs.co.uk"
+    ></script>
+    <title>{siteTitle}</title>
+    <ClientRouter />
+  </head>
+  <body class="min-h-screen flex flex-col border-t-4 border-[var(--color-accent-bright)] bg-[var(--color-bg)] text-[var(--color-text)]">
+    <div class="mx-auto flex w-full max-w-4xl flex-1 flex-col px-6 sm:px-10">
+      <Navbar />
+      <main class="flex-1 py-8 sm:py-12">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

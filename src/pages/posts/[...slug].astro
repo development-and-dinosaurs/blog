@@ -1,0 +1,158 @@
+---
+import Base from "@/layouts/Base.astro";
+import { render } from "astro:content";
+import { formatDate, getPostSlug, getPublishedPosts, normalizeImagePath, slugifyTag } from "@/lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: getPostSlug(post) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, date, tags = [], canonical, imageAltAttribute, draft } = post.data;
+const image = normalizeImagePath(post.data.image);
+const formatted = formatDate(date);
+
+const postJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description: description ?? "",
+  datePublished: date.toISOString(),
+  url: canonical ?? new URL(Astro.url.pathname, Astro.site).toString(),
+  ...(image ? { image: new URL(image, Astro.site).toString() } : {}),
+  author: {
+    "@type": "Person",
+    name: "Tyrannoseanus",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Development and Dinosaurs",
+    url: "https://developmentanddinosaurs.co.uk",
+  },
+};
+---
+
+<Base
+  title={title}
+  description={description ?? "Like other development blogs… but with dinosaurs."}
+  image={image ?? "/favicon.png"}
+  imageAlt={imageAltAttribute ?? title}
+  ogType="article"
+  publishedTime={date.toISOString()}
+  canonical={canonical}
+  jsonLd={postJsonLd}
+>
+  <article>
+    <a
+      href="/posts/"
+      class="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-accent)]"
+    >
+      &larr; Posts
+    </a>
+
+    {draft && (
+      <div class="mb-4 inline-flex items-center rounded bg-[var(--color-accent-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--color-accent)]">
+        Draft preview
+      </div>
+    )}
+
+    <header class="mb-8">
+      <div class="mb-3 flex flex-wrap items-center gap-2 text-xs text-[var(--color-text-muted)]">
+        <time datetime={date.toISOString()} class="font-medium">
+          {formatted}
+        </time>
+        {tags.length > 0 && (
+          <>
+            <span aria-hidden="true">&middot;</span>
+            {tags.map((tag) => (
+              <a
+                href={`/tags/${slugifyTag(tag)}/`}
+                class="rounded bg-[var(--color-accent-soft)] px-2 py-0.5 font-medium text-[var(--color-accent)] transition-opacity hover:opacity-80"
+              >
+                {tag}
+              </a>
+            ))}
+          </>
+        )}
+      </div>
+
+      <h1 class="mb-3 text-2xl font-bold leading-tight tracking-tight text-[var(--color-heading)] sm:text-3xl md:text-[2.15rem]">
+        {title}
+      </h1>
+
+      {description && (
+        <p class="max-w-2xl text-base leading-relaxed text-[var(--color-text-muted)] sm:text-lg">
+          {description}
+        </p>
+      )}
+    </header>
+
+    {canonical && (
+      <p class="mb-8 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-text-muted)]">
+        Originally published at{" "}
+        <a
+          href={canonical}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--color-accent)] underline underline-offset-2 hover:text-[var(--color-accent-bright)]"
+        >
+          {canonical}
+        </a>
+      </p>
+    )}
+
+    {image && (
+      <div class="mb-9 overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)]">
+        <img
+          src={image}
+          alt={imageAltAttribute ?? title}
+          loading="eager"
+          class="h-auto w-full object-cover"
+        />
+      </div>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-border)] pt-6 text-sm">
+      <div class="flex items-center gap-3">
+        <img
+          src="/images/jedi-trex.png"
+          alt="Tyrannoseanus"
+          width="36"
+          height="36"
+          class="h-9 w-9 rounded-full border border-[var(--color-border)] object-cover"
+          loading="lazy"
+        />
+        <div>
+          <p class="font-semibold text-[var(--color-heading)]">Tyrannoseanus</p>
+          <p class="text-xs text-[var(--color-text-muted)]">
+            Indie dev at{" "}
+            <a
+              href="https://rexremix.games"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--color-accent)] hover:underline"
+            >
+              Rex Remix Games
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <a
+        href="/posts/"
+        class="font-medium text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-accent)]"
+      >
+        &larr; Back to posts
+      </a>
+    </div>
+  </article>
+</Base>
