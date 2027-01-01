@@ -1,0 +1,83 @@
+---
+import Base from "@/layouts/Base.astro";
+import PostCard from "@/components/PostCard.astro";
+import { getAllTags, getPublishedPosts } from "@/lib/posts";
+
+const posts = await getPublishedPosts();
+const recentPosts = posts.slice(0, 8);
+const topTags = getAllTags(posts).slice(0, 8);
+---
+
+<Base description="Like other development blogs… but with dinosaurs.">
+  <!-- Intro -->
+  <section class="mb-10 border-b border-[var(--color-border)] pb-10">
+    <h1 class="mb-3 text-3xl font-bold leading-tight tracking-tight text-[var(--color-heading)] sm:text-4xl">
+      Development and Dinosaurs<span class="text-[var(--color-accent-bright)]">.</span>
+    </h1>
+    <p class="max-w-2xl text-base leading-relaxed text-[var(--color-text)] sm:text-lg">
+      Like other development blogs… but with dinosaurs. Writing about game development, Godot,
+      indie projects, and the occasional game review.
+    </p>
+    <div class="mt-5 flex flex-wrap items-center gap-4 text-sm font-medium">
+      <a
+        href="/posts/"
+        class="rounded-md bg-[var(--color-accent-bright)] px-4 py-2 text-[#181a1b] transition-opacity hover:opacity-90"
+      >
+        All posts
+      </a>
+      <a
+        href="/tags/"
+        class="text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-accent)]"
+      >
+        Browse tags &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- Recent Posts -->
+  <section>
+    <div class="mb-2 flex items-baseline justify-between gap-4">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+        Recent Posts
+      </h2>
+      <a
+        href="/posts/"
+        class="text-sm font-medium text-[var(--color-accent)] hover:underline"
+      >
+        View all ({posts.length}) &rarr;
+      </a>
+    </div>
+
+    <div class="divide-y divide-[var(--color-border)]">
+      {recentPosts.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+
+  <!-- Topics -->
+  {topTags.length > 0 && (
+    <section class="mt-10 border-t border-[var(--color-border)] pt-8">
+      <div class="mb-4 flex items-baseline justify-between gap-4">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+          Topics
+        </h2>
+        <a
+          href="/tags/"
+          class="text-sm font-medium text-[var(--color-accent)] hover:underline"
+        >
+          All tags &rarr;
+        </a>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        {topTags.map((tag) => (
+          <a
+            href={`/tags/${tag.slug}/`}
+            class="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-heading)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+          >
+            <span>{tag.name}</span>
+            <span class="text-[var(--color-text-muted)]">{tag.count}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>

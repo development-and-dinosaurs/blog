@@ -1,0 +1,62 @@
+---
+import { formatDate, getPostUrl, normalizeImagePath, slugifyTag, type Post } from "@/lib/posts";
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, date, tags = [] } = post.data;
+const image = normalizeImagePath(post.data.image);
+const formatted = formatDate(date);
+const href = getPostUrl(post);
+---
+
+<article class="group py-7 first:pt-2">
+  <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+    <div class="flex min-w-0 flex-1 flex-col gap-2">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--color-text-muted)]">
+        <time datetime={date.toISOString()} class="font-medium">
+          {formatted}
+        </time>
+        {tags.slice(0, 2).map((tag) => (
+          <>
+            <span aria-hidden="true">&middot;</span>
+            <a
+              href={`/tags/${slugifyTag(tag)}/`}
+              class="rounded bg-[var(--color-accent-soft)] px-2 py-0.5 font-medium text-[var(--color-accent)] transition-opacity hover:opacity-80"
+            >
+              {tag}
+            </a>
+          </>
+        ))}
+      </div>
+
+      <h3 class="text-xl font-bold leading-snug tracking-tight text-[var(--color-heading)] transition-colors group-hover:text-[var(--color-accent)] sm:text-[1.35rem]">
+        <a href={href}>{title}</a>
+      </h3>
+
+      {description && (
+        <p class="line-clamp-2 text-[0.95rem] leading-relaxed text-[var(--color-text)]">
+          {description}
+        </p>
+      )}
+    </div>
+
+    {image && (
+      <a
+        href={href}
+        class="block aspect-video w-full shrink-0 overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] sm:w-48"
+      >
+        <img
+          src={image}
+          alt=""
+          width="384"
+          height="216"
+          class="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+          loading="lazy"
+        />
+      </a>
+    )}
+  </div>
+</article>

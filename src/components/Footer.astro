@@ -1,0 +1,49 @@
+---
+const socials = [
+  { label: "Twitter", href: "https://twitter.com/tyrannoseanus", icon: "/images/social/twitter.svg" },
+  { label: "GitHub", href: "https://github.com/Tyrannoseanus", icon: "/images/social/github.svg" },
+  { label: "Mastodon", href: "https://mastodon.world/@Tyrannoseanus", icon: "/images/social/mastodon.svg" },
+];
+---
+
+<footer class="mt-12 border-t border-[var(--color-border)] py-8">
+  <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+    <div class="flex flex-wrap items-center gap-4">
+      <ul class="flex items-center gap-3.5">
+        {socials.map(({ label, href, icon }) => (
+          <li>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              class="flex items-center opacity-70 transition-opacity hover:opacity-100"
+            >
+              <img src={icon} alt={label} width="18" height="18" class="social-icon-img h-[18px] w-[18px]" loading="lazy" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <span class="text-xs text-[var(--color-text-muted)]">
+        &copy; {new Date().getFullYear()} Development and Dinosaurs
+      </span>
+    </div>
+
+    <div class="flex items-center gap-4 text-xs text-[var(--color-text-muted)]">
+      <a
+        href="https://rexremix.games"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-[var(--color-accent)]"
+      >
+        Rex Remix Games
+      </a>
+      <a href="/privacy/" class="transition-colors hover:text-[var(--color-accent)]">
+        Privacy
+      </a>
+      <a href="/index.xml" class="transition-colors hover:text-[var(--color-accent)]">
+        RSS
+      </a>
+    </div>
+  </div>
+</footer>

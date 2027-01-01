@@ -1,0 +1,28 @@
+{
+  "name": "development-and-dinosaurs",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^5.0.3",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/inter": "^6.0.2",
+    "@fontsource/josefin-sans": "^6.0.2",
+    "astro": "^6.1.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/node": "^26.6.12",
+    "tailwindcss": "^4.2.2",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "vite": "^7"
+  }
+}

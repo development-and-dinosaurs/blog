@@ -1,0 +1,34 @@
+---
+import Base from "@/layouts/Base.astro";
+import { getAllTags, getPublishedPosts } from "@/lib/posts";
+
+const posts = await getPublishedPosts();
+const tags = getAllTags(posts);
+---
+
+<Base title="Tags" description="Browse Development and Dinosaurs posts by tag.">
+  <header class="mb-8 border-b border-[var(--color-border)] pb-6">
+    <h1 class="mb-2 text-2xl font-bold tracking-tight text-[var(--color-heading)] sm:text-3xl">
+      Tags<span class="text-[var(--color-accent-bright)]">.</span>
+    </h1>
+    <p class="text-sm text-[var(--color-text-muted)]">
+      Browse {posts.length} posts across {tags.length} topics.
+    </p>
+  </header>
+
+  <div class="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+    {tags.map((tag) => (
+      <a
+        href={`/tags/${tag.slug}/`}
+        class="group flex items-center justify-between rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 transition-colors hover:border-[var(--color-accent)]"
+      >
+        <span class="text-sm font-medium text-[var(--color-heading)] transition-colors group-hover:text-[var(--color-accent)]">
+          {tag.name}
+        </span>
+        <span class="rounded bg-[var(--color-accent-soft)] px-2 py-0.5 text-xs font-medium text-[var(--color-accent)]">
+          {tag.count}
+        </span>
+      </a>
+    ))}
+  </div>
+</Base>

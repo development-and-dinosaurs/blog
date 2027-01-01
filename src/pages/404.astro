@@ -1,0 +1,29 @@
+---
+import Base from "@/layouts/Base.astro";
+---
+
+<Base title="Page Not Found" description="This page went extinct." noindex={true}>
+  <div class="py-20 text-center">
+    <p class="mb-2 text-sm font-semibold text-[var(--color-accent)]">404</p>
+    <h1 class="mb-3 text-3xl font-bold tracking-tight text-[var(--color-heading)]">
+      This page went extinct<span class="text-[var(--color-accent-bright)]">.</span>
+    </h1>
+    <p class="mx-auto mb-7 max-w-md text-base text-[var(--color-text-muted)]">
+      The meteor must have got to this URL before you did.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="/"
+        class="rounded-md bg-[var(--color-accent-bright)] px-4 py-2 text-sm font-medium text-[#181a1b] transition-opacity hover:opacity-90"
+      >
+        Go Home
+      </a>
+      <a
+        href="/posts/"
+        class="rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-medium text-[var(--color-heading)] transition-colors hover:border-[var(--color-accent)]"
+      >
+        Browse Posts
+      </a>
+    </div>
+  </div>
+</Base>
